@@ -1,4 +1,4 @@
-[accessibility]
+[Accessibility]
 high_contrast = false
 ui_scale = 1.0
 
@@ -34,7 +34,7 @@ order = [ "widgets" ]
     capsule_radius = 1.0
     capsule_thickness = 0.75999999046325684
     center = [ "workspaces" ]
-    compositor_blur = true
+    compositor_blur = false
     concave_edge_corners = true
     contact_shadow = false
     enabled = true
@@ -135,7 +135,7 @@ width = 700
     show_week_numbers = false
 
     [control_center.media]
-    show_visualizer = true
+    show_visualizer = false
 
     [[control_center.shortcuts]]
     type = "wifi"
@@ -172,7 +172,7 @@ auto_hide = false
 background_opacity = 0.87999999523162842
 border = "outline_variant"
 border_width = 0.0
-compositor_blur = true
+compositor_blur = false
 concave_edge_corners = true
 cross_axis_padding = 8
 enabled = false
@@ -303,8 +303,8 @@ grace_period_seconds = 0
 lock_before_suspend = true
 monitors = []
 tint_intensity = 0.30000001192092896
-transition = [ "fade", "wipe", "disc", "stripes", "zoom", "honeycomb", "vortex", "pixel", "diamond", "golden", "melt" ]
-transition_duration = 1500.0
+transition = [ "fade" ]
+transition_duration = 0.0
 wallpaper = ""
 
 [lockscreen_widgets]
@@ -485,7 +485,7 @@ umbriel_overview_close_on_launch_enabled = false
 umbriel_overview_type_to_launch_enabled = false
 
     [shell.animation]
-    enabled = true
+    enabled = false
     speed = 1.0
 
     [shell.greeter_sync]
@@ -756,7 +756,7 @@ transition_on_startup = true
     recursive = true
 
 [weather]
-effects = true
+effects = false
 enabled = true
 refresh_minutes = 30
 unit = "metric"
