@@ -1,8 +1,10 @@
-[Accessibility]
+[accessibility]
+font_scale = 1.0
 high_contrast = false
 ui_scale = 1.0
 
 [audio]
+colorize_icons = false
 enable_notification_sounds = true
 enable_overdrive = false
 enable_power_sounds = true
@@ -11,6 +13,7 @@ enable_sounds = false
 enable_volume_sounds = true
 sound_theme = "freedesktop"
 sound_volume = 0.5
+spectrum_frame_rate = 60
 
 [backdrop]
 blur_intensity = 0.5
@@ -23,6 +26,7 @@ order = [ "widgets" ]
     [bar.widgets]
     auto_hide = false
     auto_hide_delay_ms = 0
+    auto_hide_reserve_space = false
     background_opacity = 1.0
     border = "outline_variant"
     border_width = 0.0
@@ -31,8 +35,8 @@ order = [ "widgets" ]
     capsule_fill = "surface_container"
     capsule_opacity = 1.0
     capsule_padding = 6.0
-    capsule_radius = 1.0
-    capsule_thickness = 0.75999999046325684
+    capsule_radius = 2.0
+    capsule_thickness = 0.7599999904632568
     center = [ "workspaces" ]
     compositor_blur = false
     concave_edge_corners = true
@@ -41,11 +45,10 @@ order = [ "widgets" ]
     end = [
         "media",
         "spacer_8",
-        "status",
-        "spacer_9",
         "tray",
         "notifications",
         "spacer_5",
+        "recorder",
         "bluetooth",
         "volume",
         "spacer_4",
@@ -56,8 +59,8 @@ order = [ "widgets" ]
     font_weight = 500
     hover_highlight = true
     layer = "top"
-    margin_edge = 15
-    margin_ends = 15
+    margin_edge = 8
+    margin_ends = 8
     margin_opposite_edge = 0
     padding = 14
     panel_overlap = 1
@@ -73,7 +76,7 @@ order = [ "widgets" ]
     show_on_workspace_switch = true
     show_tooltip = true
     smart_auto_hide = false
-    start = [ "date", "clock", "spacer_3", "group:g2", "spacer_6", "recorder", "spacer_7", "widget", "widget_2" ]
+    start = [ "date", "clock", "spacer_3", "group:g2", "spacer_7", "group:g1" ]
     thickness = 35
     widget_spacing = 6
 
@@ -91,6 +94,18 @@ order = [ "widgets" ]
         opacity = 1.0
         padding = 6.0
 
+        [[bar.widgets.capsule_group]]
+        accordion = false
+        accordion_direction = "end"
+        border_width = 1.0
+        enabled = true
+        fill = "surface_container"
+        id = "g1"
+        members = [ "status", "widget", "widget_2" ]
+        opacity = 1.0
+        padding = 6.0
+        radius = 2.0
+
 [battery]
 warning_threshold = 20
 
@@ -100,8 +115,11 @@ connection_notifications = false
 
 [brightness]
 enable_ddcutil = false
+enable_scheduled_brightness = false
 ignore_mmids = []
 minimum_brightness = 0.0
+scheduled_day_brightness = 1.0
+scheduled_night_brightness = 0.5
 sync_all_monitors = false
 
 [calendar]
@@ -169,16 +187,20 @@ active_monitor_only = false
 active_opacity = 1.0
 active_scale = 1.0
 auto_hide = false
-background_opacity = 0.87999999523162842
+auto_hide_reveal_delay_ms = 250
+background_opacity = 0.8799999952316284
 border = "outline_variant"
 border_width = 0.0
+colorize_icons = false
 compositor_blur = false
 concave_edge_corners = true
 cross_axis_padding = 8
 enabled = false
+icon_saturation = 1.0
+icon_shadow = false
 icon_size = 48
-inactive_opacity = 0.85000002384185791
-inactive_scale = 0.85000002384185791
+inactive_opacity = 0.8500000238418579
+inactive_scale = 0.8500000238418579
 item_spacing = 6
 launcher_custom_image = ""
 launcher_custom_image_colorize = false
@@ -274,12 +296,15 @@ pre_action_fade_seconds = 2.0
 
 [keybinds]
 cancel = [ "Escape" ]
+category_next = [ "Ctrl+Tab" ]
+category_previous = [ "Ctrl+Shift+ISO_Left_Tab" ]
 copy = [ "Ctrl+c" ]
 delete = [ "Delete" ]
 down = [ "Ctrl+n" ]
 left = [ "Left" ]
 right = [ "Right" ]
 save = [ "Ctrl+s" ]
+select_all = [ "Ctrl+a" ]
 tab_next = [ "Tab" ]
 tab_previous = [ "Shift+Tab", "ISO_Left_Tab" ]
 up = [ "Ctrl+p" ]
@@ -296,15 +321,17 @@ sunset = ""
 allow_empty_password = false
 blur_intensity = 0.5
 blurred_desktop = false
+dnd = false
 edge_smoothness = 0.30000001192092896
 enabled = true
 fingerprint = true
 grace_period_seconds = 0
 lock_before_suspend = true
 monitors = []
+tint_color = "surface"
 tint_intensity = 0.30000001192092896
 transition = [ "fade" ]
-transition_duration = 0.0
+transition_duration = 100.0
 wallpaper = ""
 
 [lockscreen_widgets]
@@ -362,28 +389,32 @@ temperature_day = 6500
 temperature_night = 4000
 
 [notification]
-background_opacity = 0.97000002861022949
+background_opacity = 0.9700000286102295
 border = true
 border_color = "outline_variant"
 border_width = 1.0
 collapse_on_dismiss = true
+colorize_icons = false
 enable_daemon = true
 follow_focused_output = false
+group_by_app = true
 history_retention_hours = 0
 keep_dismissed_in_history = true
 layer = "top"
 max_visible = 0
 monitors = []
+newest_on_edge = false
 offset_x = 20
 offset_y = 8
 position = "bottom_right"
 scale = 1.0
 show_actions = true
 show_app_name = true
+show_progress_bar = true
 width = 360
 
 [osd]
-background_opacity = 0.97000002861022949
+background_opacity = 0.9700000286102295
 border = true
 border_color = "outline_variant"
 border_width = 1.0
@@ -417,7 +448,8 @@ scale = 1.0
     volume_output = true
     wifi = true
 
-[plugin_settings]
+[plugin_settings."noctalia/screen_recorder"]
+audio_codec = "aac"
 
 [plugins]
 auto_update = "all"
@@ -443,21 +475,21 @@ enabled = [ "noctalia/translator", "noctalia/screen_recorder", "3ri4ng0ld/ip-mon
 
 [shell]
 app_icon_color = "on_surface"
-circular_avatar = true
 avatar_path = "/home/emrtnn/Pictures/avatar.png"
 button_borders = true
 card_borders = true
+circular_avatar = true
 clipboard_auto_paste = "auto"
 clipboard_confirm_clear_history = true
 clipboard_enabled = true
 clipboard_history_max_entries = 50
 clipboard_image_action_command = ""
 clipboard_keep_from_closed_apps = true
-corner_radius_scale = 0.10
+corner_radius_scale = 0.10000000149011612
 date_format = "%A, %x"
 disable_mipmaps = false
 external_ip_enabled = false
-font_family = "GeistMono Nerd Font Mono"
+font_family = "GeistMono Nerd Font"
 input_borders = true
 lang = "en"
 launch_apps_as_systemd_services = true
@@ -467,9 +499,11 @@ niri_overview_type_to_launch_enabled = false
 offline_mode = false
 password_style = "default"
 polkit_agent = true
+polkit_colorize_icons = false
 popup_borders = true
 popup_shadows = false
 readline_shortcuts = false
+screen_time_colorize_icons = false
 screen_time_enabled = false
 settings_expand_all_groups = false
 settings_show_advanced = true
@@ -498,6 +532,7 @@ umbriel_overview_type_to_launch_enabled = false
     auto_paste = "auto"
     categories = true
     category_icons_only = false
+    colorize_icons = false
     compact = false
     default_view = "recent"
     fetch_exchange_rates = true
@@ -580,6 +615,7 @@ umbriel_overview_type_to_launch_enabled = false
 
     [shell.screenshot]
     annotate = false
+    append_mode_suffix = true
     close_on_copy = true
     close_on_save = true
     confirm_region = false
@@ -593,7 +629,7 @@ umbriel_overview_type_to_launch_enabled = false
     pipe_to_command = false
     quality = 90
     region_border_width = 2.0
-    region_dim_opacity = 0.64999997615814209
+    region_dim_opacity = 0.6499999761581421
     region_modifier = "none"
     remember_last_region = false
     save_to_file = true
@@ -669,6 +705,7 @@ umbriel_overview_type_to_launch_enabled = false
     direction = "center"
 
     [shell.window_switcher]
+    colorize_icons = false
     current_workspace_only = false
     mru = false
     show_all_outputs = true
@@ -720,13 +757,14 @@ swap_pct_critical_threshold = 80.0
 
 [theme]
 builtin = "Noctalia"
-community_palette = ""
+community_palette = "ADW"
 custom_palette = "Caelus"
 mode = "dark"
 pure_black_dark = false
 shell_mode = "follow"
 source = "custom"
 sync_color_scheme = true
+terminal_colors = "palette"
 wallpaper_scheme = "m3-content"
 
     [theme.templates]
@@ -744,15 +782,16 @@ enabled = true
 fill_color = ""
 fill_mode = "stretch"
 per_monitor_directories = false
-transition = [ "fade", "wipe", "disc", "stripes", "zoom", "honeycomb" ]
+sync_transitions = true
+transition = [ "crt", "diamond", "disc", "fade", "golden", "honeycomb", "melt", "pixel", "stripes", "vortex", "wipe", "zoom" ]
 transition_duration = 1500.0
 transition_on_startup = true
 
     [wallpaper.automation]
-    enabled = false
-    interval_seconds = 1800
+    enabled = true
+    interval_seconds = 900
     order = "random"
-    pause_on_fullscreen = false
+    pause_on_fullscreen = true
     recursive = true
 
 [weather]
@@ -820,7 +859,7 @@ stat = "ram_pct"
 type = "sysmon"
 
 [widget.recorder]
-capsule = true
+capsule = false
 type = "noctalia/screen_recorder:recorder"
 
 [widget.spacer]
@@ -844,7 +883,7 @@ length = 8
 type = "spacer"
 
 [widget.spacer_7]
-length = 60
+length = 34
 type = "spacer"
 
 [widget.spacer_8]
@@ -855,6 +894,8 @@ type = "spacer"
 type = "spacer"
 
 [widget.status]
+font_scale = 0.97
+icon_color = "primary"
 type = "davemhammer/tailscale:status"
 
 [widget.temp]
@@ -864,6 +905,7 @@ type = "sysmon"
 [widget.widget]
 capsule = true
 glyph_color = "primary"
+icon_color = "primary"
 iface = "enp*"
 type = "3ri4ng0ld/ip-monitor:widget"
 
