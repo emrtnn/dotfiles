@@ -674,7 +674,7 @@ paru -S --needed \
   carapace-bin bibata-cursor-theme-bin ttf-twemoji-color ttf-all-the-icons \
   helium-browser-bin pi-coding-agent-bin mpv-modernz vesktop-bin onlyoffice-bin localsend-bin \
   sddm-silent-theme virtio-win quickemu nixd foundry-bin \
-  burpsuite ffuf smbmap whatweb seclists rockyou wfuzz pspy cewl-git ruby-evil-winrm hashid \
+  burpsuite ffuf-bin smbmap whatweb seclists rockyou wfuzz pspy cewl-git ruby-evil-winrm hashid \
   mu ttf-symbola raddebugger-git orca-ide-bin
 ```
 
