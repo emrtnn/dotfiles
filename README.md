@@ -689,7 +689,7 @@ paru -S --needed proton-ge-custom-bin heroic-games-launcher-bin lib32-extest ipt
 Packages that aren't in the repos or the AUR live in `pkgbuilds/`:
 
 ```
-cd ~/dotfiles/pkgbuilds/ttf-ioskeley-mono-nerd && makepkg -si
+cd ~/dotfiles/pkgbuilds/ttf-ioskeley-mono-nerd-bin && makepkg -si
 ```
 
 To upgrade, bump `pkgver` and replace the zip checksums with the `sha256`
@@ -735,7 +735,7 @@ the repos.
 | pipewire (+ alsa, pulse, jack), wireplumber                                                                                            | audio                                                                                 |
 | dconf, gvfs, mesa, vulkan-icd-loader, xdg-utils, polkit, gsettings-desktop-schemas                                                     | desktop plumbing                                                                      |
 | adw-gtk-theme, nwg-look, papirus-icon-theme, bibata-cursor-theme-bin, qt6ct, breeze                                                    | GTK/Qt theming, icons, cursor                                                         |
-| noto-fonts(-cjk, -emoji), nerd fonts, jetbrains mono, material symbols, twemoji, symbola, ttf-ioskeley-mono-nerd                       | fonts (Ioskeley Mono Term: Ghostty; Ioskeley Mono: Doom; GeistMono: Noctalia)         |
+| noto-fonts(-cjk, -emoji), nerd fonts, jetbrains mono, material symbols, twemoji, symbola, ttf-ioskeley-mono-nerd-bin                   | fonts (Ioskeley Mono Term: Ghostty; Ioskeley Mono: Doom; GeistMono: Noctalia)         |
 | librewolf, helium-browser-bin, torbrowser-launcher                                                                                     | browsers                                                                              |
 | telegram-desktop, signal-desktop, vesktop-bin                                                                                          | chat                                                                                  |
 | evince, onlyoffice-bin, mpv, mpv-modernz, playerctl                                                                                    | PDF, office, video + OSC, media keys                                                  |

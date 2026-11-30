@@ -1,12 +1,14 @@
 # Maintainer: emrtnn <emrtnn@proton.me>
 
-pkgname=ttf-ioskeley-mono-nerd
+pkgname=ttf-ioskeley-mono-nerd-bin
 pkgver=2.2.0
 pkgrel=1
 pkgdesc='Ioskeley Mono and Ioskeley Mono Term, patched with Nerd Font glyphs (Normal width)'
 arch=('any')
 url='https://github.com/ahatem/IoskeleyMono'
 license=('OFL-1.1')
+provides=('ttf-ioskeley-mono-nerd')
+conflicts=('ttf-ioskeley-mono-nerd')
 source=("IoskeleyMono-NerdFont-$pkgver.zip::$url/releases/download/v$pkgver/IoskeleyMono-NerdFont.zip"
         "IoskeleyMono-Term-NerdFont-$pkgver.zip::$url/releases/download/v$pkgver/IoskeleyMono-Term-NerdFont.zip"
         "LICENSE-$pkgver::https://raw.githubusercontent.com/ahatem/IoskeleyMono/v$pkgver/LICENSE")
