@@ -138,7 +138,7 @@
 ;; SPC n F    open or create a note, e.g. books/dune.org, learning/rust.org
 ;; SPC n f    find a note    SPC n s  search all notes
 
-(setq org-directory "~/Org/"
+(setq org-directory "~/org/"
       +org-capture-notes-file "inbox.org")   ; Doom's default is notes.org
 
 ;; New files in books/ and learning/ start from snippets/org-mode/__book and
