@@ -620,8 +620,8 @@ sudo pacman -S --needed \
   clang cppcheck rustup zig php nodejs npm pnpm python uv \
   emacs-wayland libvterm libtool ttf-nerd-fonts-symbols ttf-nerd-fonts-symbols-mono \
   ninja valgrind gdb gef pkgconf \
-  mangowm xorg-xwayland noctalia ghostty ghostty-terminfo satty \
-  grim slurp hyprpicker brightnessctl wl-clipboard wtype cliphist gpu-screen-recorder \
+  mangowm xorg-xwayland noctalia ghostty ghostty-terminfo \
+  hyprpicker brightnessctl wl-clipboard wtype cliphist gpu-screen-recorder \
   qt5-wayland qt6-wayland xdg-desktop-portal xdg-desktop-portal-wlr xdg-desktop-portal-gtk \
   sddm kwin qt6-svg qt6-virtualkeyboard qt6-multimedia-ffmpeg accountsservice \
   pipewire pipewire-alsa pipewire-pulse pipewire-jack wireplumber \
@@ -729,7 +729,7 @@ the repos.
 | raddebugger-git                                                                                                                        | RAD debugger                                                                          |
 | starship, scrot, udisks2, docker-compose                                                                                               | prompt, X screenshots, disk mounting, Docker Compose                                  |
 | mangowm, xorg-xwayland, noctalia, ghostty                                                                                              | compositor, shell (bar, launcher, lock…), terminal                                    |
-| satty, grim, slurp, hyprpicker, brightnessctl, wl-clipboard, wtype, cliphist, gpu-screen-recorder                                      | screenshots, picker, brightness, clipboard, key injection, recorder                   |
+| hyprpicker, brightnessctl, wl-clipboard, wtype, cliphist, gpu-screen-recorder                                                          | picker, brightness, clipboard, key injection, recorder                                |
 | qt5/qt6-wayland, xdg-desktop-portal(-wlr, -gtk)                                                                                        | Qt on Wayland; portals (screencast via wlr)                                           |
 | sddm, kwin, sddm-silent-theme, qt6-svg, qt6-virtualkeyboard, qt6-multimedia-ffmpeg, accountsservice                                    | login screen; the theme crashes without the Qt modules                                |
 | pipewire (+ alsa, pulse, jack), wireplumber                                                                                            | audio                                                                                 |
@@ -765,7 +765,7 @@ mkdir -p ~/.config/systemd/user ~/.local/bin ~/.local/share ~/Pictures
 cd ~/dotfiles
 stow nvim doom mango
 stow --no-folding zsh git jj tmux yazi bat tuicr face wallpapers \
-  gtk cursor qt dolphin mimeapps emacs mpv xdg-desktop-portal ghostty noctalia satty
+  gtk cursor qt dolphin mimeapps emacs mpv xdg-desktop-portal ghostty noctalia
 ```
 
 - `mkdir -p …` first: these must be real directories, or stow "folds" all of
@@ -1374,6 +1374,27 @@ key to one command only:
   `user.js` enables `toolkit.legacyUserProfileCustomizations.stylesheets`.
   Use `ln -s` instead of `cp` for the CSS to edit it from the repo. Restart
   LibreWolf after CSS changes.
+- **Screenshots**: Noctalia's built-in capture and annotation editor; no
+  separate tools. Binds (`mango/.config/mango/config/keybinds.conf`):
+
+  | Key             | Does                              |
+  | --------------- | --------------------------------- |
+  | `Super+S`       | region, then annotate             |
+  | `Super+Shift+S` | freeze the screen and annotate it |
+  | `Print`         | region to the clipboard only      |
+  | `Shift+Print`   | full screen to a file only        |
+
+  Each bind is `noctalia msg screenshot-…` plus per-call flags; everything
+  else (folder, filename, format, freeze, clipboard) comes from
+  `[shell.screenshot]` in `~/.config/noctalia/config.toml`. `directory = ""`
+  means Noctalia's default folder: set it there if you want another one.
+  Coming from the old satty setup:
+
+  ```
+  rm -r ~/.config/satty
+  sudo pacman -Rns satty grim slurp
+  ```
+
 - **Syncthing**: web GUI at <http://127.0.0.1:8384>. Devices (Auto Accept
   off): argos, iphone (IDs in your private notes). Folder ID and
   label `keepass`, path `~/Passwords`, Send & Receive, shared with all four,
@@ -1558,8 +1579,7 @@ section 12). Also: `.luarc.json` (Lua LSP globals), `.stowrc` (target `~`),
 | `xdg-desktop-portal` | `mango-portals.conf`, `xdg-desktop-portal-wlr/config`                                       | wlr for screencast/screenshots, gtk for the rest                              |
 | `cliphist`           | `cliphist.service`, `cliphist-images.service`                                               | clipboard history for Noctalia                                                |
 | `ghostty`            | `~/.config/ghostty/{config.ghostty,themes/caelus}`                                          | terminal                                                                      |
-| `noctalia`           | `~/.config/noctalia/{config.toml,palettes/Caelus.json}`                                     | bar, launcher, notifications, lock, palette                                   |
-| `satty`              | `~/.config/satty/config.toml`                                                               | screenshot annotation                                                         |
+| `noctalia`           | `~/.config/noctalia/{config.toml,palettes/Caelus.json}`                                     | bar, launcher, notifications, lock, screenshots, palette                      |
 
 ### 19.2 Environment variables
 
