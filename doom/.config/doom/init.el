@@ -57,6 +57,7 @@
        make
        tree-sitter
        upload
+       pdf
 
        :lang
        ;; Systems languages.
