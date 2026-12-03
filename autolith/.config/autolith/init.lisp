@@ -10,7 +10,7 @@
                      :reasoning-efforts ("low" "medium" "high" "xhigh" "max"))
                     (:name "claude-sonnet-5-5" :context-window 1000000
                      :reasoning-efforts ("low" "medium" "high" "xhigh" "max")))
-   :endpoint      "http://iberica-vps/v1/messages"
+   :endpoint      "http://grupo-urbe/v1/messages"
    :authenticator #'openai-compatible--authenticate
    :factory
    (lambda (configuration &key reasoning-summaries-p)

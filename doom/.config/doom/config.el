@@ -70,6 +70,15 @@
 ;; Set evil-snipe to the whole buffer
 (setq evil-snipe-scope 'buffer)
 
+;; evil-snipe now defines the obsolete `evil-snipe-mode-map' alias before its
+;; globalized modes, so `define-minor-mode' gives the global `evil-snipe-mode'
+;; (on in every buffer) the local keymap. Snipe's s/S then shadow magit's
+;; stage keys despite `evil-snipe-disabled-modes'. Drop those global entries.
+(after! evil-snipe
+  (setq minor-mode-map-alist
+        (assq-delete-all 'evil-snipe-mode
+                         (assq-delete-all 'evil-snipe-override-mode minor-mode-map-alist))))
+
 ;;; Languages
 ;; C: without a compile_commands.json clangd parses .h files as C++.
 (set-eglot-client! '(c-mode c-ts-mode)
@@ -159,18 +168,54 @@
     (add-to-list 'eshell-visual-commands cmd)))
 
 ;;; AI AGENTS (SPC o p)
-;; One prefix for every agent: pi runs in ghostel, Autolith in agent-shell.
-;; Both open in a vertical split on the right, about a third of the width.
+;; Agents run their own TUI in ghostel, one buffer per project, in a vertical
+;; split on the right about a third of the width. Autolith's TUI evaluates Lisp
+;; typed at its prompt.
 
-;;;; Pi
+(defun ai--agent-buffer-name (agent &optional root)
+  "Return the ghostel buffer name of AGENT for project ROOT."
+  (format "*%s:%s*" agent
+          (abbreviate-file-name (or root (doom-project-root) default-directory))))
 
-(defun ai/pi-agent ()
-  "Open the pi coding agent in ghostel in a vertical split, rooted at the project.
+;; In ghostel's semi-char mode C-SPC falls through to Emacs and sets the mark,
+;; and under evil with corfu it runs `completion-at-point'. The agent TUIs use
+;; C-SPC themselves, so in their buffers it goes to the terminal while ghostel
+;; takes live input. In copy and Emacs modes it still sets the mark.
+
+(defun ai--ghostel-live-input-command (command)
+  "Return COMMAND when the ghostel buffer is taking live terminal input."
+  (and (memq (bound-and-true-p ghostel--input-mode) '(semi-char char))
+       command))
+
+(defvar ai-agent-keys-mode-map
+  (let ((map (make-sparse-keymap))
+        (send '(menu-item "" ghostel--send-event
+                :filter ai--ghostel-live-input-command)))
+    (define-key map (kbd "C-SPC") send)
+    (define-key map (kbd "C-@") send)   ; C-SPC in a TTY frame
+    map)
+  "Keys sent to an agent's terminal ahead of evil and global bindings.")
+
+(defvar ai--agent-keys-emulation-alist
+  `((ai-agent-keys-mode . ,ai-agent-keys-mode-map))
+  "Emulation alist that puts `ai-agent-keys-mode-map' ahead of evil's maps.")
+
+(define-minor-mode ai-agent-keys-mode
+  "Send the keys of `ai-agent-keys-mode-map' to the agent's terminal."
+  :lighter nil
+  (when ai-agent-keys-mode
+    ;; Evil installs its maps in `emulation-mode-map-alists' too; stay first.
+    (setq emulation-mode-map-alists
+          (cons 'ai--agent-keys-emulation-alist
+                (delq 'ai--agent-keys-emulation-alist emulation-mode-map-alists)))))
+
+(defun ai--ghostel-agent (agent program &optional environment)
+  "Open AGENT running PROGRAM in ghostel in a vertical split, rooted at the project.
+ENVIRONMENT is a list of \"NAME=VALUE\" strings for PROGRAM.
 Reuses the buffer for the project if it is still running."
-  (interactive)
   (require 'ghostel)
   (let* ((root (or (doom-project-root) default-directory))
-         (name (format "*pi:%s*" (abbreviate-file-name root)))
+         (name (ai--agent-buffer-name agent root))
          (buf  (get-buffer name)))
     ;; A leftover from a failed start is not a terminal: throw it away.
     (when (and buf (not (eq (buffer-local-value 'major-mode buf) 'ghostel-mode)))
@@ -185,19 +230,20 @@ Reuses the buffer for the project if it is still running."
         (with-current-buffer buf
           (setq default-directory root))
         (switch-to-buffer buf)
-        (ghostel-exec buf (or (executable-find "pi") "pi"))))))
+        (let ((ghostel-environment (append environment ghostel-environment)))
+          (ghostel-exec buf program))
+        ;; After `ghostel-exec': entering `ghostel-mode' kills local modes.
+        (with-current-buffer buf
+          (ai-agent-keys-mode 1))))))
 
-(defun ai/pi-agent-kill ()
-  "Kill the pi agent buffer for the current project and quit its window.
-When called from inside a pi buffer, kill that one."
-  (interactive)
-  (let* ((buf (if (string-prefix-p "*pi:" (buffer-name))
-                  (current-buffer)
-                (get-buffer (format "*pi:%s*"
-                                    (abbreviate-file-name
-                                     (or (doom-project-root) default-directory)))))))
+(defun ai--ghostel-agent-kill (agent)
+  "Kill the AGENT buffer for the current project and quit its window.
+When called from inside an AGENT buffer, kill that one."
+  (let ((buf (if (string-prefix-p (format "*%s:" agent) (buffer-name))
+                 (current-buffer)
+               (get-buffer (ai--agent-buffer-name agent)))))
     (if (not (buffer-live-p buf))
-        (message "No pi agent buffer for this project")
+        (message "No %s buffer for this project" agent)
       (let ((win (get-buffer-window buf)))
         ;; Don't prompt about the running process.
         (when-let* ((proc (get-buffer-process buf)))
@@ -207,68 +253,32 @@ When called from inside a pi buffer, kill that one."
           (delete-window win))))))
 
 ;;;; Autolith
-;; emacs/autolith.el from the installed release: an agent-shell conversation
-;; with Emacs access, or `autolith-ide' with a sly REPL in Autolith's image.
 
-(use-package! autolith
-  :load-path "~/.local/share/autolith/installation/current/libexec/autolith/emacs"
-  :commands (autolith-agent-shell autolith-ide autolith-ide-reconnect))
-
-;; agent-shell shows its buffer in the selected window by default; put it in
-;; the same right-hand split pi uses instead.
-(after! agent-shell
-  (setq agent-shell-display-action
-        '((display-buffer-reuse-window display-buffer-in-direction)
-          (direction . right)
-          (window-width . 0.35))))
-
-(defun ai/autolith-buffers ()
-  "Return the live Autolith agent-shell buffers of the current project."
-  (require 'agent-shell)
-  (seq-filter (lambda (buf)
-                (eq (map-nested-elt (buffer-local-value 'agent-shell--state buf)
-                                    '(:agent-config :identifier))
-                    'autolith))
-              (agent-shell-project-buffers)))
+(defun ai--emacs-server-variable ()
+  "Start the Emacs server when needed and return AUTOLITH_EMACS_SERVER=SOCKET.
+With it Autolith gets its Emacs tools."
+  (require 'server)
+  (unless (server-running-p)
+    (server-start))
+  (if server-use-tcp
+      (user-error "Autolith's Emacs tools need a local-socket server; unset `server-use-tcp'")
+    (concat "AUTOLITH_EMACS_SERVER=" (expand-file-name server-name server-socket-dir))))
 
 (defun ai/autolith-agent ()
-  "Open the Autolith conversation for the project in a vertical split.
-Reuses the project's conversation if it is still running."
+  "Open the Autolith TUI for the project in ghostel."
   (interactive)
-  (if-let* ((buf (car (ai/autolith-buffers))))
-      (if-let* ((win (get-buffer-window buf)))
-          (select-window win)
-        (select-window (display-buffer buf agent-shell-display-action)))
-    (let ((default-directory (or (doom-project-root) default-directory)))
-      (autolith-agent-shell))))
+  (ai--ghostel-agent "autolith" (or (executable-find "autolith") "autolith")
+                     (list (ai--emacs-server-variable))))
 
 (defun ai/autolith-agent-kill ()
-  "Kill the Autolith conversation for the current project and quit its window.
-When called from inside an Autolith buffer, kill that one."
+  "Kill the Autolith buffer for the current project."
   (interactive)
-  (let ((buf (if (memq (current-buffer) (ai/autolith-buffers))
-                 (current-buffer)
-               (car (ai/autolith-buffers)))))
-    (if (not (buffer-live-p buf))
-        (message "No Autolith buffer for this project")
-      (let ((win (get-buffer-window buf)))
-        (when-let* ((proc (get-buffer-process buf)))
-          (set-process-query-on-exit-flag proc nil))
-        (kill-buffer buf)
-        (when (and (window-live-p win) (not (one-window-p t)))
-          (delete-window win))))))
+  (ai--ghostel-agent-kill "autolith"))
 
 ;;;; Keys
-;; SPC o p p  pi:       a open, k kill
-;; SPC o p a  Autolith: a open, k kill, i IDE, r reconnect sly
+;; SPC o p  Autolith: a open, k kill
 
 (map! :leader
-      (:prefix-map ("o p" . "AI agents")
-                   (:prefix-map ("p" . "pi")
-                    :desc "Open pi agent" "a" #'ai/pi-agent
-                    :desc "Kill pi agent" "k" #'ai/pi-agent-kill)
-                   (:prefix-map ("a" . "Autolith")
-                    :desc "Open Autolith"          "a" #'ai/autolith-agent
-                    :desc "Kill Autolith"          "k" #'ai/autolith-agent-kill
-                    :desc "Autolith IDE"           "i" #'autolith-ide
-                    :desc "Reconnect Autolith sly" "r" #'autolith-ide-reconnect)))
+      (:prefix-map ("o p" . "Autolith")
+       :desc "Open Autolith" "a" #'ai/autolith-agent
+       :desc "Kill Autolith" "k" #'ai/autolith-agent-kill))

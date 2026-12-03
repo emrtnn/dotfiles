@@ -40,7 +40,7 @@
        vc
 
        :term
-       ghostel                          ; hosts the pi agent (SPC o p)
+       ghostel
        eshell
 
        :checkers
