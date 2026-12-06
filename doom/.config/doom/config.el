@@ -223,7 +223,7 @@ Reuses the buffer for the project if it is still running."
       (setq buf nil))
     (if-let* ((win (and buf (get-buffer-window buf))))
         (select-window win)
-      (select-window (split-window-right (- (floor (* 0.35 (window-total-width))))))
+      (select-window (split-window-right (- (floor (* 0.4 (window-total-width))))))
       (if buf
           (switch-to-buffer buf)
         (setq buf (get-buffer-create name))
