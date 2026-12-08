@@ -59,17 +59,17 @@ order = [ "widgets" ]
     font_weight = 500
     hover_highlight = true
     layer = "top"
-    margin_edge = 8
-    margin_ends = 8
+    margin_edge = 0
+    margin_ends = 0
     margin_opposite_edge = 0
     padding = 14
     panel_overlap = 1
     position = "top"
     radius = 0
-    radius_bottom_left = 2
-    radius_bottom_right = 2
-    radius_top_left = 2
-    radius_top_right = 2
+    radius_bottom_left = 0
+    radius_bottom_right = 0
+    radius_top_left = 0
+    radius_top_right = 0
     reserve_space = true
     scale = 1.0
     shadow = false
@@ -448,6 +448,10 @@ scale = 1.0
     volume_output = true
     wifi = true
 
+[plugin_settings."davemhammer/tailscale"]
+manager_position = "top_center"
+refresh_interval = 5
+
 [plugin_settings."noctalia/screen_recorder"]
 audio_codec = "aac"
 
@@ -757,7 +761,7 @@ swap_pct_critical_threshold = 80.0
 
 [theme]
 builtin = "Noctalia"
-community_palette = "ADW"
+community_palette = "Spiderman"
 custom_palette = "Caelus"
 mode = "dark"
 pure_black_dark = false
