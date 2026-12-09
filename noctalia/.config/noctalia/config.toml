@@ -450,6 +450,7 @@ scale = 1.0
 
 [plugin_settings."davemhammer/tailscale"]
 manager_position = "top_center"
+notify_on_peer_change = false
 refresh_interval = 5
 
 [plugin_settings."noctalia/screen_recorder"]
