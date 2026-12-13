@@ -70,6 +70,14 @@
 ;; Set evil-snipe to the whole buffer
 (setq evil-snipe-scope 'buffer)
 
+;;; Git
+
+;; Magit log: graph in color (-c) by default.
+(after! magit-log
+  (put 'magit-log-mode 'magit-log-default-arguments
+       (cl-adjoin "--color" (get 'magit-log-mode 'magit-log-default-arguments)
+                  :test #'equal)))
+
 ;;; Languages
 ;; C: without a compile_commands.json clangd parses .h files as C++.
 (set-eglot-client! '(c-mode c-ts-mode)
