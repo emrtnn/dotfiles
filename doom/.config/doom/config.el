@@ -70,15 +70,6 @@
 ;; Set evil-snipe to the whole buffer
 (setq evil-snipe-scope 'buffer)
 
-;; evil-snipe now defines the obsolete `evil-snipe-mode-map' alias before its
-;; globalized modes, so `define-minor-mode' gives the global `evil-snipe-mode'
-;; (on in every buffer) the local keymap. Snipe's s/S then shadow magit's
-;; stage keys despite `evil-snipe-disabled-modes'. Drop those global entries.
-(after! evil-snipe
-  (setq minor-mode-map-alist
-        (assq-delete-all 'evil-snipe-mode
-                         (assq-delete-all 'evil-snipe-override-mode minor-mode-map-alist))))
-
 ;;; Languages
 ;; C: without a compile_commands.json clangd parses .h files as C++.
 (set-eglot-client! '(c-mode c-ts-mode)
