@@ -675,7 +675,7 @@ paru -S --needed \
   helium-browser-bin pi-coding-agent-bin mpv-modernz vesktop-bin onlyoffice-bin localsend-bin \
   sddm-silent-theme virtio-win quickemu nixd foundry-bin \
   burpsuite ffuf-bin smbmap whatweb seclists rockyou wfuzz pspy cewl-git ruby-evil-winrm hashid \
-  mu ttf-symbola raddebugger-git orca-ide-bin
+  mu ttf-symbola raddebugger-git
 ```
 
 **AUR**
@@ -723,7 +723,7 @@ the repos.
 | rustup, zig, php, nodejs, npm, pnpm, python, uv                                                                                        | toolchains; runtimes for mason's tools                                                |
 | nixd, foundry-bin                                                                                                                      | Nix LSP (not in mason); `forge fmt` (extra's `foundry` is unrelated)                  |
 | emacs-wayland, libvterm, libtool, cmake, nerd symbols, all-the-icons                                                                   | Doom Emacs, vterm, icons                                                              |
-| pi-coding-agent-bin, claude-code, claude-desktop, orca-ide-bin                                                                         | coding agents, Claude desktop app, Orca agent IDE                                     |
+| pi-coding-agent-bin, claude-code, claude-desktop                                                                                       | coding agents, Claude desktop app                                                     |
 | sbcl, bubblewrap, webkitgtk-6.0                                                                                                        | Common Lisp (Autolith), sandboxing, web engine for GTK apps                           |
 | aspell(-en, -es), mu, isync, graphviz, tidy, composer, pandoc-cli, tk                                                                  | Doom: spell check, mu4e mail + `mbsync`, org/markdown/web/PHP tooling                 |
 | raddebugger-git                                                                                                                        | RAD debugger                                                                          |
@@ -765,7 +765,8 @@ mkdir -p ~/.config/systemd/user ~/.local/bin ~/.local/share ~/Pictures
 cd ~/dotfiles
 stow nvim doom mango
 stow --no-folding zsh git jj tmux yazi bat tuicr face wallpapers \
-  gtk cursor qt dolphin mimeapps emacs mpv xdg-desktop-portal ghostty noctalia
+  gtk cursor qt dolphin mimeapps emacs mpv xdg-desktop-portal ghostty noctalia \
+  claude
 ```
 
 - `mkdir -p …` first: these must be real directories, or stow "folds" all of

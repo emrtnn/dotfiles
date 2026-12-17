@@ -1,0 +1,13 @@
+{
+  "model": "claude-opus-5-5",
+  "switchModelsOnFlag": true,
+  "skipDangerousModePermissionPrompt": true,
+  "env": {
+    "CLAUDE_CODE_SUBAGENT_MODEL": "claude-opus-5-5"
+  },
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "effortLevel": "high"
+    }
+  }
+}
