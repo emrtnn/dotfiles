@@ -8,6 +8,13 @@ x-scheme-handler/unknown=librewolf.desktop
 
 [Default Applications]
 application/pdf=onlyoffice-desktopeditors.desktop
+application/vnd.openxmlformats-officedocument.spreadsheetml.sheet=onlyoffice-desktopeditors.desktop
+application/vnd.ms-excel=onlyoffice-desktopeditors.desktop
+application/vnd.ms-excel.sheet.macroEnabled.12=onlyoffice-desktopeditors.desktop
+application/vnd.openxmlformats-officedocument.wordprocessingml.document=onlyoffice-desktopeditors.desktop
+application/vnd.openxmlformats-officedocument.presentationml.presentation=onlyoffice-desktopeditors.desktop
+text/csv=onlyoffice-desktopeditors.desktop
+text/tab-separated-values=onlyoffice-desktopeditors.desktop
 application/xhtml+xml=librewolf.desktop
 image/avif=org.kde.gwenview.desktop
 image/bmp=org.kde.gwenview.desktop
